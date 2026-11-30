@@ -22,9 +22,10 @@ card_subtitle: AI Table Tennis Robot / 2026 GIST AX Challenge Track 1 Grand Priz
 ---
 
 2026년 여름학기 GIST AX Challenge Track 1에 인공지능 탁구 로봇 프로젝트 출품 및 대상 수상했습니다.  
-아래는 활동 기록물 입니다.
+[GitHub Repositories](https://github.com/dhkki/pingpong)
 
-
+  
+아래는 활동 기록입니다.
 
 ![KakaoTalk_20261123_213411902.jpg](/uploads/2026/11/89ba38d2d7526847bf31e7f6.jpg)
 
