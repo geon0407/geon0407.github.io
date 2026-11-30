@@ -38,6 +38,7 @@ profile:
     detail: ''
     detail_ko: ''
     url: https://symplelab.com/
+    image: ''
   - group: experience
     period: 2026.09–2026.12
     period_ko: 2026.09–2026.12
@@ -46,6 +47,7 @@ profile:
     detail: Lead Recitation Sessions and Multivariable Calculus (MM2001, Fall 2026)
     detail_ko: 2026학년도 가을학기 다변수해석학(MM2001) Recitation 진행
     url: https://math.gist.ac.kr/math/
+    image: ''
   - period: 2026.03–2026.06
     group: experience
     title: Teaching Assistant, Department of Mathematical Sciences, GIST
@@ -54,6 +56,7 @@ profile:
     title_ko: 광주과학기술원 수리과학과 수업 조교
     detail_ko: 2026학년도 봄학기 미적분학(GS1001) Recitation 진행
     url: https://math.gist.ac.kr/math/
+    image: ''
   - period: '2026.08'
     title: GIST AX Challenge 🏆
     detail: Built a AI table tennis robot and received an award in the Robotics AX track
@@ -62,6 +65,7 @@ profile:
     detail_ko: 탁구로봇 제작 · 로봇 AX 경진 부문 수상
     period_ko: ''
     group: award
+    image: ''
   - period: 2024.03–2025.09
     group: experience
     title: Military Service, Republic of Korea Army
@@ -70,6 +74,7 @@ profile:
     detail_ko: 제3공수특전여단 병장 만기전역
     period_ko: ''
     url: https://www.army.mil.kr/sites/army/index.do
+    image: ''
   - group: experience
     period: 2022.04-2024.02
     period_ko: 2022.03-2024.02
@@ -78,6 +83,7 @@ profile:
     detail: ''
     detail_ko: ''
     url: https://www.instagram.com/mooooo_naeng2/
+    image: ''
   - period: 2022.02–Present
     period_ko: 2022.02–현재
     group: education
@@ -86,14 +92,16 @@ profile:
     title_ko: 광주과학기술원 전기전자컴퓨터공학과 학부과정
     detail: ''
     detail_ko: ''
+    image: ''
   - period: '2021.08'
-    title: 2021 Hanwha Science Challenge 🥉
+    title: Hanwha Science Challenge 🥉
     detail: Received an award for research on an electromagnetic air well
     url: https://www.sciencechallenge.or.kr/result/paper.hsc?searchMasterCode=210910180916694NAB4Q
-    title_ko: 2021 한화사이언스챌린지 🥉
+    title_ko: 한화사이언스챌린지 🥉
     detail_ko: 전자기력 공기 우물 연구 및 수상
     period_ko: ''
     group: award
+    image: ''
   - period: '2020.11'
     title: Korean Society for Aeronautical and Space Sciences Fall Conference 2020
     detail: Co-authored “Development of Oil Leakage Response System Using Cansat and Drone”
@@ -102,14 +110,16 @@ profile:
     detail_ko: 「캔위성과 드론을 이용한 기름 유출사고 대응시스템 개발」 공동저술
     period_ko: ''
     group: research
+    image: ''
   - period: '2020.09'
-    title: CANSAT Competition Korea High School Division 🥈
+    title: CANSAT Competition Korea 🥈
     detail: Received an award for developing an oil spill response system
     url: https://cansat.kaist.ac.kr/page/ko/selectPage.do?menuSeq=3416&pageSeq=3443
-    title_ko: 캔위성 경연대회 고등부 🥈
+    title_ko: 캔위성 경연대회 🥈
     detail_ko: 기름 유출 대응 시스템 개발 및 수상
     period_ko: ''
     group: award
+    image: ''
   - period: '2018.07'
     title: Korea Olympiad in Informatics 🥉
     detail: Representing South Chungcheong (2015) and North Chungcheong (2018)
@@ -118,6 +128,7 @@ profile:
     detail_ko: 충청남도(2015)·충청북도(2018) 대표
     period_ko: ''
     group: award
+    image: ''
   name:
     en: GeonHyoung Kim
     ko: 김건형
