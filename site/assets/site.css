@@ -457,8 +457,9 @@ html { scroll-padding-top: 110px; }
 .about-history__panel { padding: 28px 32px 30px; }
 .about-history__empty { margin: 0; color: var(--muted); }
 .about-timeline__item[hidden] { display: none; }
-.history-badge { display: inline-block; margin-bottom: 6px; padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; color: var(--accent); font-size: .6875rem; font-weight: 700; letter-spacing: .04em; line-height: 1.6; text-transform: uppercase; }
-.about-history[data-filter]:not([data-filter="all"]) .history-badge { display: none; }
+.about-timeline__meta { display: flex; align-items: center; gap: 2px; margin-bottom: 6px; min-height: 28px; }
+/* Fixed width so the icons after it line up on every entry. */
+.history-badge { display: inline-block; box-sizing: border-box; width: 6.75rem; margin-right: 6px; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; color: var(--accent); font-size: .6875rem; font-weight: 700; letter-spacing: .04em; line-height: 1.6; text-transform: uppercase; }
 @media (max-width: 600px) {
   .about-history { margin-bottom: 56px; }
   .about-history__tabs { padding: 0 6px; }
@@ -478,11 +479,10 @@ html { scroll-padding-top: 110px; }
    shorter or longer (e.g. filtering the About history down to one entry hides the scrollbar). */
 html { scrollbar-gutter: stable; }
 
-/* About history: link (clip) and photo icons beside a title, shown only when set. */
-.about-timeline__body h3 .history-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 4px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--accent); font-size: 18px; line-height: 1; text-decoration: none; vertical-align: -6px; cursor: pointer; transition: background-color .2s ease; }
-.about-timeline__body h3 > span + .history-icon { margin-left: 8px; }
-.about-timeline__body h3 .history-icon:hover, .about-timeline__body h3 .history-icon:focus-visible, .about-timeline__body h3 .history-icon[aria-expanded="true"] { background: var(--selected); }
-.about-timeline__body h3 .history-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* About history: link (clip) and photo icons after the category badge, shown only when set. */
+.about-timeline__meta .history-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--accent); font-size: 18px; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
+.about-timeline__meta .history-icon:hover, .about-timeline__meta .history-icon:focus-visible, .about-timeline__meta .history-icon[aria-expanded="true"] { background: var(--selected); }
+.about-timeline__meta .history-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Photo preview: next to the button on hover; centred over a dimmed page when clicked/tapped.
    Always fits the screen. */
