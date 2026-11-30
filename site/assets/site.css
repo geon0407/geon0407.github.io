@@ -495,3 +495,9 @@ html { scrollbar-gutter: stable; }
 .history-photo-pop.is-modal .history-photo-pop__close { position: absolute; top: -14px; right: -14px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
 .history-photo-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .55); }
 @media (min-width: 1025px) { .history-photo-pop.is-modal img { max-width: min(960px, calc(100vw - 80px)); } }
+
+/* Korean labels are much shorter than the English ones, so the fixed-width badges shrink when
+   the page is in Korean (language.js sets <html lang>). */
+html[lang="ko"] .history-badge { width: 3.75rem; padding-inline: 6px; letter-spacing: .02em; }
+html[lang="ko"] .home-posts__item { grid-template-columns: 5.25rem minmax(0, 1fr) 6.4em; }
+@media (max-width: 600px) { html[lang="ko"] .home-posts__item { grid-template-columns: 5.25rem minmax(0, 1fr); } }
