@@ -184,7 +184,7 @@ def validate_config(data):
         if key == 'timeline':
             if not isinstance(value, list) or len(value) > 100:
                 raise Problem('연혁은 100개 이하로 입력하세요')
-            allowed = {'period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url', 'group'}
+            allowed = {'period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url', 'group', 'image'}
             for entry in value:
                 if not isinstance(entry, dict) or set(entry) - allowed:
                     raise Problem('연혁 형식이 잘못됐습니다')
@@ -195,6 +195,7 @@ def validate_config(data):
                 if entry.get('group', 'research') not in ('education', 'research', 'award', 'experience'):
                     raise Problem('연혁 구분이 잘못됐습니다')
                 url(entry.get('url', ''))
+                url(entry.get('image', ''))
             return
         if isinstance(sample, dict):
             if not isinstance(value, dict) or set(value) != set(sample):
@@ -861,7 +862,7 @@ class Handler(BaseHTTPRequestHandler):
         page = re.sub(r'</head>', lambda match: style + match[0], page, count=1, flags=re.I)
         page = re.sub(r"""(\bhref=["'])/(?=["'])""", r'\g<1>/preview/', page, flags=re.I)
         script_hashes = []
-        for name in ('theme.js', 'language.js', 'contact.js', 'history-filter.js'):
+        for name in ('theme.js', 'language.js', 'contact.js', 'history-filter.js', 'history-photo.js'):
             script = (ROOT / 'site' / 'js' / name).read_text(encoding='utf-8')
             script = re.sub(r'</script', lambda match: '<\\/' + match[0][2:], script, flags=re.I)
             script_digest = base64.b64encode(hashlib.sha256(script.encode('utf-8')).digest()).decode('ascii')

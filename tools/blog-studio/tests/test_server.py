@@ -77,6 +77,10 @@ class StudioTests(unittest.TestCase):
         for item in [{'date':'x','text':''},{'text':'x','extra':'y'},{'text':'[x](javascript:alert(1))'}]:
             news['home']['news']=[item]
             with self.assertRaises(studio.Problem):studio.validate_config(news)
+        news['home']['news']=[];news['profile']['timeline'][0]['image']='/uploads/2026/11/0123456789abcdef01234567.png';studio.validate_config(news)
+        news['profile']['timeline'][0]['image']='javascript:alert(1)'
+        with self.assertRaises(studio.Problem):studio.validate_config(news)
+        news['profile']['timeline'][0]['image']=''
         news['home']['news']=[];news['profile']['timeline'][0]['detail']='[bad](javascript:alert(1))'
         with self.assertRaises(studio.Problem):studio.validate_config(news)
         bad['profile']['contact']['cv']={'path':'/uploads/2026/11/x.exe','updated':''}

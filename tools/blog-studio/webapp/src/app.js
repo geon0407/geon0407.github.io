@@ -241,7 +241,8 @@ function renderConfig() {
       ${grid(field('기간 · English', `profile.timeline.${i}.period`) + field('기간 · 한국어', `profile.timeline.${i}.period_ko`)
         + field('제목 · English', `profile.timeline.${i}.title`) + field('제목 · 한국어', `profile.timeline.${i}.title_ko`)
         + field('설명 · English', `profile.timeline.${i}.detail`, 'textarea') + field('설명 · 한국어', `profile.timeline.${i}.detail_ko`, 'textarea')
-        + field('관련 링크', `profile.timeline.${i}.url`, 'text', true))}
+        + field('관련 링크 (제목 옆 📎)', `profile.timeline.${i}.url`, 'text', true)
+        + field('사진 (제목 옆 🖼, 선택)', `profile.timeline.${i}.image`, 'image', true))}
     </div>`;
     const historyPanels = HISTORY_GROUPS.map(([group, name], n) => {
       const entries = config.profile.timeline.map((e, i) => [e, i]).filter(([e]) => e.group === group);
@@ -316,7 +317,7 @@ function normaliseConfig() {
   config.home.news ??= [];
   config.home.news.forEach(e => { for (const k of ['date', 'emoji', 'text', 'text_ko']) e[k] ??= ''; });
   config.profile.timeline.forEach(e => {
-    for (const k of ['period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url']) e[k] ??= '';
+    for (const k of ['period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url', 'image']) e[k] ??= '';
     // Older group names from before the four categories.
     if (['teaching', 'military', 'background'].includes(e.group)) e.group = 'experience';
     if (!['education', 'research', 'award', 'experience'].includes(e.group)) e.group = 'research';

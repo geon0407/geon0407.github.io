@@ -477,3 +477,21 @@ html { scroll-padding-top: 110px; }
 /* Always reserve the scrollbar's space, so the layout does not shift sideways when a page gets
    shorter or longer (e.g. filtering the About history down to one entry hides the scrollbar). */
 html { scrollbar-gutter: stable; }
+
+/* About history: link (clip) and photo icons beside a title, shown only when set. */
+.about-timeline__body h3 .history-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 4px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--accent); font-size: 18px; line-height: 1; text-decoration: none; vertical-align: -6px; cursor: pointer; transition: background-color .2s ease; }
+.about-timeline__body h3 > span + .history-icon { margin-left: 8px; }
+.about-timeline__body h3 .history-icon:hover, .about-timeline__body h3 .history-icon:focus-visible, .about-timeline__body h3 .history-icon[aria-expanded="true"] { background: var(--selected); }
+.about-timeline__body h3 .history-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Photo preview: next to the button on hover; centred over a dimmed page when clicked/tapped.
+   Always fits the screen. */
+.history-photo-pop { position: fixed; z-index: 31; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 36px rgba(0, 0, 0, .2); pointer-events: none; }
+.history-photo-pop[hidden], .history-photo-backdrop[hidden] { display: none; }
+.history-photo-pop img { display: block; max-width: min(420px, calc(100vw - 40px)); max-height: min(56vh, 420px); border-radius: 8px; object-fit: contain; }
+.history-photo-pop__close { display: none; }
+.history-photo-pop.is-modal { top: 50% !important; left: 50% !important; transform: translate(-50%, -50%); pointer-events: auto; }
+.history-photo-pop.is-modal img { max-width: calc(100vw - 32px); max-height: calc(100vh - 96px); }
+.history-photo-pop.is-modal .history-photo-pop__close { position: absolute; top: -14px; right: -14px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+.history-photo-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .55); }
+@media (min-width: 1025px) { .history-photo-pop.is-modal img { max-width: min(960px, calc(100vw - 80px)); } }

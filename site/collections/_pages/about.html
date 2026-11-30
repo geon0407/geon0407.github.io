@@ -83,9 +83,11 @@ title_ko: 소개
             <span class="about-timeline__period"{% if entry.period_ko %} data-ko="{{ entry.period_ko | escape }}"{% endif %}>{{ entry.period | escape }}</span>
             <div class="about-timeline__body">
               {% if history_en %}<span class="history-badge history-badge--{{ entry.group | escape }}" data-ko="{{ history_ko }}">{{ history_en | escape }}</span>{% endif %}
+              {% comment %} Title stays plain text; a clip icon opens the link, a photo button shows the photo (js/history-photo.js). Icons only appear when set. {% endcomment %}
               <h3>
-                {% if entry.url and entry.url != "" %}<a href="{{ entry.url | escape }}" target="_blank" rel="noopener" data-ko="{{ entry.title_ko | escape }}">{{ entry.title | escape }}</a>
-                {% else %}<span data-ko="{{ entry.title_ko | escape }}">{{ entry.title | escape }}</span>{% endif %}
+                <span data-ko="{{ entry.title_ko | escape }}">{{ entry.title | escape }}</span>
+                {%- if entry.url and entry.url != "" %}<a class="history-icon" href="{{ entry.url | escape }}" target="_blank" rel="noopener" title="Open link" aria-label="Open link: {{ entry.title | escape }}"><ion-icon name="attach-outline" aria-hidden="true"></ion-icon></a>{% endif -%}
+                {%- if entry.image and entry.image != "" %}<button class="history-icon" type="button" title="Show photo" aria-label="Show photo: {{ entry.title | escape }}" aria-expanded="false" data-photo="{{ entry.image | relative_url | escape }}" data-photo-alt="{{ entry.title | escape }}"><ion-icon name="image-outline" aria-hidden="true"></ion-icon></button>{% endif %}
               </h3>
               {% if entry.detail and entry.detail != "" %}
               {% capture detail_en %}{% include inline-markdown.html text=entry.detail %}{% endcapture %}

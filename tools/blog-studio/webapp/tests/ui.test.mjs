@@ -300,6 +300,7 @@ test('history: one panel per category; adding in a panel sets that category', as
   const titles = [...w.document.querySelectorAll('.panel h2')].map(h => h.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.startsWith('연혁'));
   assert.deepEqual(titles.map(t => t.replace(/ \d+$/, '')), ['연혁 · 학력', '연혁 · 연구', '연혁 · 수상', '연혁 · 경력']);
   assert.equal(w.document.querySelectorAll('[data-config$=".group"]').length, 0, 'no group picker any more');
+  assert.ok(w.document.querySelector('[data-image-field^="profile.timeline."]'), 'each history entry has a photo picker');
   $('[data-add-timeline="award"]').click();
   await idle();
   const awardPanel = [...w.document.querySelectorAll('.panel')].find(p => p.querySelector('h2').textContent.includes('수상'));

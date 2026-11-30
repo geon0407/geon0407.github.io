@@ -814,13 +814,14 @@ export function validateConfig(data, current) {
     }
     if (key === 'timeline') {
       if (!Array.isArray(value) || value.length > 100) throw new Problem('연혁은 100개 이하로 입력하세요');
-      const allowed = new Set(['period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url', 'group']);
+      const allowed = new Set(['period', 'period_ko', 'title', 'title_ko', 'detail', 'detail_ko', 'url', 'group', 'image']);
       for (const entry of value) {
         if (!entry || typeof entry !== 'object' || Object.keys(entry).some(k => !allowed.has(k))) throw new Problem('연혁 형식이 잘못됐습니다');
         Object.values(entry).forEach(v => richText(v));
         if (!entry.title || !entry.title_ko) throw new Problem('연혁 제목은 한국어와 영어를 입력하세요');
         if (!['education', 'research', 'award', 'experience'].includes(entry.group ?? 'research')) throw new Problem('연혁 구분이 잘못됐습니다');
         url(entry.url || '');
+        url(entry.image || '');
       }
       return;
     }
