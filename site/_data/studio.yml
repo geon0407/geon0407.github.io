@@ -30,6 +30,15 @@ profile:
     path: ''
     alt: ''
   timeline:
+  - period: 2022.02–Present
+    period_ko: 2022.02–현재
+    group: education
+    title: Undergraduate Student, Department of Electrical Engineering and Computer Science, GIST
+    url: https://eecs.gist.ac.kr/
+    title_ko: 광주과학기술원 전기전자컴퓨터공학과 학부과정
+    detail: ''
+    detail_ko: ''
+    image: ''
   - group: research
     period: 2026.08–Present
     period_ko: 2026.08–현재
@@ -84,14 +93,14 @@ profile:
     detail_ko: ''
     url: https://www.instagram.com/mooooo_naeng2/
     image: ''
-  - period: 2022.02–Present
-    period_ko: 2022.02–현재
-    group: education
-    title: Undergraduate Student, Department of Electrical Engineering and Computer Science, GIST
-    url: https://eecs.gist.ac.kr/
-    title_ko: 광주과학기술원 전기전자컴퓨터공학과 학부과정
+  - group: education
+    period: 2019.03-2022.01
+    period_ko: 2019.03-2022.01
+    title: ChungBuk Science High School (CBSH)
+    title_ko: 충북과학고등학교
     detail: ''
     detail_ko: ''
+    url: ''
     image: ''
   - period: '2021.08'
     title: Hanwha Science Challenge 🥉
